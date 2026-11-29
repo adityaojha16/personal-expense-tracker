@@ -24,6 +24,10 @@ ALLOWED_HOSTS = (
     ]
 )
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://spendwise-by-ojha.vercel.app",
+]
+
 # Installed applications
 INSTALLED_APPS = [
     "django.contrib.admin",
