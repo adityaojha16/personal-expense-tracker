@@ -1,0 +1,12 @@
+{% extends "tracker/base.html" %}{% load money %}
+{% block title %}{{ owner.username }}{% endblock %}
+{% block content %}
+<div class="top"><div class="tx" style="border:0;padding:0"><div class="avatar">{{ owner.username|first|upper }}</div><div><h1>{{ owner.username }}</h1><p class="sub">{{ owner.profile.bio|default:"No bio yet" }}</p></div></div>
+<span class="ro">👀 Read-only{% if is_me %} · this is how others see you{% else %} · shown in your currency ({{ cur.code }}){% endif %}</span></div>
+<div class="grid g3"><div class="card stat hero"><div class="label">Balance</div><div class="num">{{ s.balance|money:cur.symbol }}</div></div>
+<div class="card stat"><div class="label">Income</div><div class="num pos">{{ s.income|money:cur.symbol }}</div></div>
+<div class="card stat"><div class="label">Expenses</div><div class="num neg">{{ s.expense|money:cur.symbol }}</div></div></div>
+<div class="grid g-main" style="margin-top:1rem"><div class="card"><h2>Transactions</h2>{% for t in page %}{% include "tracker/_tx_row.html" %}{% empty %}<div class="empty">No transactions yet.</div>{% endfor %}
+{% if page.paginator.num_pages > 1 %}<div class="pager">{% if page.has_previous %}<a class="btn ghost sm" href="?page={{ page.previous_page_number }}">← Prev</a>{% endif %}<span class="sub">{{ page.number }}/{{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn ghost sm" href="?page={{ page.next_page_number }}">Next →</a>{% endif %}</div>{% endif %}</div>
+<div class="card"><h2>Where it goes</h2>{% for c in s.categories %}<div class="cat"><div class="h"><span>{{ c.icon }} {{ c.name }}</span><span>{{ c.pct }}%</span></div><div class="bar"><span style="width:{{ c.pct }}%;background:{{ c.color }}"></span></div></div>{% empty %}<div class="empty">No expenses.</div>{% endfor %}</div></div>
+{% endblock %}

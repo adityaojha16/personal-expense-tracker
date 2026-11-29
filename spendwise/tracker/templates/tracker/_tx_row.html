@@ -1,0 +1,8 @@
+{% load money %}<div class="tx">
+  <div class="ico" style="background:{% if t.category %}{{ t.category.color }}22{% elif t.kind == 'income' %}var(--good-soft){% else %}var(--brand-soft){% endif %}">{% if t.kind == 'income' %}💰{% elif t.category %}{{ t.category.icon }}{% else %}❔{% endif %}</div>
+  <div class="grow"><div class="t">{{ t.description }}</div>
+    <div class="m">{{ t.date|date:"d M Y" }} · {% if t.kind == 'income' %}Income{% else %}{{ t.category.name|default:"Uncategorised" }}{% endif %}</div></div>
+  <div class="amt {% if t.kind == 'income' %}pos{% else %}neg{% endif %}">{% if t.kind == 'income' %}+{% else %}−{% endif %}{{ t.currency.symbol }}{{ t.amount|floatformat:2 }}
+    {% if t.currency_id != cur.code %}<small>≈ {% conv t cur %}</small>{% endif %}</div>
+  {% if editable %}<div class="acts"><a class="btn ghost sm" href="{% url 'transaction_edit' t.pk %}" aria-label="Edit">✏️</a><a class="btn ghost sm" href="{% url 'transaction_delete' t.pk %}" aria-label="Delete">🗑️</a></div>{% endif %}
+</div>

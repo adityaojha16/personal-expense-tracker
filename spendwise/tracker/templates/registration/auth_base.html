@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} · SpendWise</title><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="{% static 'tracker/app.css' %}"></head>
+<body><div class="auth"><div class="card">
+<div class="logo"><i>₹</i> SpendWise</div>
+<h1 style="text-align:center">{% block heading %}{% endblock %}</h1>
+<p class="sub" style="text-align:center;margin-bottom:1.5rem">{% block lead %}{% endblock %}</p>
+{% block body %}{% endblock %}
+</div></div></body></html>

@@ -1,0 +1,5 @@
+{% extends "tracker/base.html" %}{% load money %}
+{% block title %}Exchange rates{% endblock %}
+{% block content %}<div class="top"><div><h1>Exchange rates</h1><p class="sub">Value of 1 unit of each currency in your preferred currency ({{ cur.code }}). Rates are indicative and editable by an admin.</p></div></div>
+<div class="card"><table><thead><tr><th>Currency</th><th>Code</th><th>1 unit =</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.c.name }}</td><td><span class="pill">{{ r.c.code }}</span></td><td>{{ cur.symbol }}{{ r.per_pref|floatformat:4 }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

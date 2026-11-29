@@ -1,0 +1,9 @@
+{% extends "tracker/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}<div class="top"><div><h1>Settings</h1><p class="sub">Dashboard currency and profile visibility.</p></div></div>
+<div class="card" style="max-width:560px"><form method="post">{% csrf_token %}
+<div class="row"><label for="id_preferred_currency">Preferred dashboard currency</label>{{ form.preferred_currency }}<div class="help">Everything is converted into this currency for totals and charts. <a href="{% url 'currencies' %}">See exchange rates</a>.</div></div>
+<div class="row"><label for="id_bio">Short bio</label>{{ form.bio }}</div>
+<div class="row"><label><input type="checkbox" name="is_public" {% if form.is_public.value %}checked{% endif %}>Make my profile public</label><div class="help">{{ form.is_public.help_text }} You can switch back to private anytime.</div></div>
+<button class="btn">Save settings</button></form></div>
+<form method="post" action="{% url 'logout' %}" style="margin-top:1rem">{% csrf_token %}<button class="btn ghost">Log out</button></form>{% endblock %}

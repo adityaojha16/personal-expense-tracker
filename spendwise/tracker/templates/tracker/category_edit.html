@@ -1,0 +1,4 @@
+{% extends "tracker/base.html" %}
+{% block title %}Edit category{% endblock %}
+{% block content %}<div class="top"><h1>Edit category</h1></div><div class="card" style="max-width:480px"><form method="post">{% csrf_token %}{% include "registration/_fields.html" %}
+<div class="btns"><button class="btn">Save</button><a class="btn ghost" href="{% url 'categories' %}">Cancel</a></div></form></div>{% endblock %}

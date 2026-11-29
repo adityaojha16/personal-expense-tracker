@@ -1,0 +1,9 @@
+{% extends "tracker/base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Categories</h1><p class="sub">Group your expenses your way.</p></div></div>
+<div class="grid g-main">
+<div class="card"><h2>Your categories</h2>{% for c in cats %}<div class="tx"><div class="ico" style="background:{{ c.color }}22">{{ c.icon }}</div><div class="grow"><div class="t">{{ c.name }}</div><div class="m">{{ c.transactions.count }} transactions</div></div>
+<div class="acts"><a class="btn ghost sm" href="{% url 'category_edit' c.pk %}">✏️</a><a class="btn ghost sm" href="{% url 'category_delete' c.pk %}">🗑️</a></div></div>{% endfor %}</div>
+<div class="card"><h2>New category</h2><form method="post">{% csrf_token %}{% include "registration/_fields.html" %}<button class="btn" style="width:100%">Add category</button></form></div></div>
+{% endblock %}

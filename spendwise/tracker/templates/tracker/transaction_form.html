@@ -1,0 +1,7 @@
+{% extends "tracker/base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Add{% endif %} {{ kind }}{% endblock %}
+{% block content %}
+<div class="top"><div><h1>{% if editing %}Edit{% else %}Add{% endif %} {{ kind }}</h1><p class="sub">{% if kind == 'income' %}Salary, pocket money, freelance…{% else %}What did you spend on?{% endif %}</p></div></div>
+<div class="card" style="max-width:560px"><form method="post" novalidate>{% csrf_token %}{% include "registration/_fields.html" %}
+<div class="btns"><button class="btn {% if kind == 'income' %}good{% endif %}">{% if editing %}Save changes{% else %}Add {{ kind }}{% endif %}</button><a class="btn ghost" href="{% url 'transactions' %}">Cancel</a></div></form></div>
+{% endblock %}

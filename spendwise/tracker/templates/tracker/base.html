@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SpendWise{% endblock %} · SpendWise</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="{% static 'tracker/app.css' %}">{% block head %}{% endblock %}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if messages %}<div class="msgs" role="status">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+<div class="shell">
+<nav class="side" aria-label="Main">
+  <a class="logo" href="{% url 'dashboard' %}"><i>₹</i> SpendWise</a>
+  {% with n=request.resolver_match.url_name %}
+  <a class="nav {% if n == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}">🏠 <span>Home</span></a>
+  <a class="nav {% if n == 'transactions' or n == 'transaction_edit' or n == 'expense_add' or n == 'income_add' %}on{% endif %}" href="{% url 'transactions' %}">💸 <span>Activity</span></a>
+  <a class="nav {% if n == 'reports' %}on{% endif %}" href="{% url 'reports' %}">📊 <span>Reports</span></a>
+  <a class="nav {% if n == 'categories' or n == 'category_edit' %}on{% endif %}" href="{% url 'categories' %}">🏷️ <span>Categories</span></a>
+  <a class="nav {% if n == 'explore' or n == 'public_profile' %}on{% endif %}" href="{% url 'explore' %}">🌍 <span>Explore</span></a>
+  <a class="nav desk {% if n == 'currencies' %}on{% endif %}" href="{% url 'currencies' %}">💱 <span>Rates</span></a>
+  <a class="nav {% if n == 'settings' %}on{% endif %}" href="{% url 'settings' %}">⚙️ <span>Settings</span></a>
+  {% endwith %}
+  <div class="spacer"></div>
+  <div class="who"><b>{{ request.user.username }}</b>{{ request.user.profile.preferred_currency.code }} · {% if request.user.profile.is_public %}Public{% else %}Private{% endif %}
+    <form method="post" action="{% url 'logout' %}" style="margin-top:.6rem">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out</button></form></div>
+</nav>
+<main class="main" id="main">{% block content %}{% endblock %}</main>
+</div>
+<script>setTimeout(()=>document.querySelectorAll('.msg').forEach(m=>m.remove()),4500)</script>
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,5 @@
+{% extends "tracker/base.html" %}
+{% block title %}Delete{% endblock %}
+{% block content %}<div class="card" style="max-width:480px;margin:3rem auto;text-align:center"><div class="big" style="font-size:2.5rem">🗑️</div>
+<h1>Delete this {{ what }}?</h1><p class="sub"><b>{% if what == 'category' %}{{ obj.name }}{% else %}{{ obj.description }}{% endif %}</b> will be removed. This can't be undone.</p>
+<form method="post" class="btns" style="justify-content:center;margin-top:1.2rem">{% csrf_token %}<button class="btn danger">Yes, delete</button><a class="btn ghost" href="{% url back %}">Cancel</a></form></div>{% endblock %}

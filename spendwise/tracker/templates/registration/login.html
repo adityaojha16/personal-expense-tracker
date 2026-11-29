@@ -1,0 +1,5 @@
+{% extends "registration/auth_base.html" %}
+{% block title %}Log in{% endblock %}{% block heading %}Welcome back{% endblock %}{% block lead %}Log in to see where your money went.{% endblock %}
+{% block body %}<form method="post">{% csrf_token %}{% include "registration/_fields.html" %}
+<input type="hidden" name="next" value="{{ next }}"><button class="btn" style="width:100%">Log in</button></form>
+<p class="sub" style="text-align:center;margin-top:1.2rem">New here? <a href="{% url 'register' %}">Create an account</a></p>{% endblock %}

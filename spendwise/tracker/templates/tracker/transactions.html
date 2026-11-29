@@ -1,0 +1,15 @@
+{% extends "tracker/base.html" %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Activity</h1><p class="sub">Every income and expense, newest first.</p></div>
+<div class="btns"><a class="btn good" href="{% url 'income_add' %}">＋ Income</a><a class="btn" href="{% url 'expense_add' %}">＋ Expense</a></div></div>
+<form class="filters" method="get" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search description…" aria-label="Search">
+  <select name="kind" aria-label="Type" onchange="this.form.submit()"><option value="">All types</option><option value="income" {% if kind == 'income' %}selected{% endif %}>Income</option><option value="expense" {% if kind == 'expense' %}selected{% endif %}>Expenses</option></select>
+  <select name="category" aria-label="Category" onchange="this.form.submit()"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.icon }} {{ c.name }}</option>{% endfor %}</select>
+  <button class="btn ghost">Filter</button></form>
+<div class="card">{% for t in page %}{% include "tracker/_tx_row.html" with editable=True %}
+{% empty %}<div class="empty"><div class="big">🔎</div>Nothing here yet.</div>{% endfor %}</div>
+{% if page.paginator.num_pages > 1 %}<div class="pager">{% if page.has_previous %}<a class="btn ghost sm" href="?page={{ page.previous_page_number }}&{{ qs_extra }}">← Prev</a>{% endif %}
+<span class="sub">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn ghost sm" href="?page={{ page.next_page_number }}&{{ qs_extra }}">Next →</a>{% endif %}</div>{% endif %}
+{% endblock %}

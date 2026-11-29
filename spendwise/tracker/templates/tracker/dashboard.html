@@ -1,0 +1,28 @@
+{% extends "tracker/base.html" %}{% load money static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Hi {{ request.user.username }} 👋</h1><p class="sub">Your money at a glance · all figures in {{ cur.code }}</p></div>
+<div class="btns"><a class="btn good" href="{% url 'income_add' %}">＋ Income</a><a class="btn" href="{% url 'expense_add' %}">＋ Expense</a></div></div>
+{% if empty %}
+<div class="card empty"><div class="big">🚀</div><h2>Let's get started</h2><p>Add your first income, then log an expense. Your dashboard and charts will appear here.</p>
+<div class="btns" style="justify-content:center"><a class="btn good" href="{% url 'income_add' %}">Add income</a><a class="btn" href="{% url 'expense_add' %}">Add expense</a></div></div>
+{% else %}
+<div class="grid g3">
+  <div class="card stat hero"><div class="label">💼 Balance</div><div class="num">{{ all.balance|money:cur.symbol }}</div><div class="label">Savings rate {{ all.savings_rate }}%</div></div>
+  <div class="card stat"><div class="label">⬇️ Total income</div><div class="num pos">{{ all.income|money:cur.symbol }}</div><div class="help">This month: {{ month.income|money:cur.symbol }}</div></div>
+  <div class="card stat"><div class="label">⬆️ Total expenses</div><div class="num neg">{{ all.expense|money:cur.symbol }}</div><div class="help">This month: {{ month.expense|money:cur.symbol }}</div></div>
+</div>
+<div class="grid g-main" style="margin-top:1rem">
+  <div class="card"><h2>Income vs expenses</h2><div class="chart"><canvas id="trend" role="img" aria-label="Monthly income versus expenses bar chart"></canvas></div></div>
+  <div class="card"><h2>Spending by category</h2>
+    {% for c in all.categories|slice:":5" %}<div class="cat"><div class="h"><span>{{ c.icon }} {{ c.name }}</span><span>{{ c.total|money:cur.symbol }}</span></div><div class="bar"><span style="width:{{ c.pct }}%;background:{{ c.color }}"></span></div></div>
+    {% empty %}<div class="empty">No expenses yet.</div>{% endfor %}</div>
+</div>
+<div class="card" style="margin-top:1rem"><div class="top" style="margin:0 0 .5rem"><h2 style="margin:0">Recent activity</h2><a href="{% url 'transactions' %}">View all →</a></div>
+  {% for t in recent %}{% include "tracker/_tx_row.html" %}{% endfor %}</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if not empty %}{{ all.months|json_script:"months" }}
+<script src="{% static 'tracker/chart.umd.js' %}"></script>
+<script src="{% static 'tracker/charts.js' %}"></script>
+<script>trendChart('trend', JSON.parse(document.getElementById('months').textContent).slice(-6))</script>{% endif %}{% endblock %}

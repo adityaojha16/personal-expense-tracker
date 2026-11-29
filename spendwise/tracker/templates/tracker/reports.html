@@ -1,0 +1,17 @@
+{% extends "tracker/base.html" %}{% load money static %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Monthly report</h1><p class="sub">{{ label|date:"F Y" }} · in {{ cur.code }}</p></div>
+<div class="tabs"><a href="?month={{ prev }}">← Prev</a><a class="on" href="?month={{ label|date:'Y-m' }}">{{ label|date:"M Y" }}</a><a href="?month={{ next }}">Next →</a></div></div>
+<div class="grid g3"><div class="card stat"><div class="label">Income</div><div class="num pos">{{ s.income|money:cur.symbol }}</div></div>
+<div class="card stat"><div class="label">Expenses</div><div class="num neg">{{ s.expense|money:cur.symbol }}</div></div>
+<div class="card stat hero"><div class="label">Net</div><div class="num">{{ s.balance|money:cur.symbol }}</div></div></div>
+<div class="grid g2" style="margin-top:1rem"><div class="card"><h2>Category split</h2><div class="chart"><canvas id="pie" role="img" aria-label="Spending by category doughnut chart"></canvas></div></div>
+<div class="card"><h2>Daily spending</h2><div class="chart"><canvas id="daily" role="img" aria-label="Daily spending bar chart"></canvas></div></div></div>
+<div class="grid g-main" style="margin-top:1rem"><div class="card"><h2>12-month trend</h2><div class="chart"><canvas id="trend" role="img" aria-label="Twelve month income and expense chart"></canvas></div></div>
+<div class="card"><h2>Biggest expenses</h2>{% for t in top %}{% include "tracker/_tx_row.html" %}{% empty %}<div class="empty">No expenses this month.</div>{% endfor %}</div></div>
+{% endblock %}
+{% block scripts %}{{ s.categories|json_script:"cats" }}{{ s.months|json_script:"m1" }}{{ trend|json_script:"months" }}{{ daily|json_script:"dv" }}{{ days|json_script:"dl" }}
+<script src="{% static 'tracker/chart.umd.js' %}"></script><script src="{% static 'tracker/charts.js' %}"></script>
+<script>const J=i=>JSON.parse(document.getElementById(i).textContent);
+trendChart('trend',J('months'));pieChart('pie',J('cats'));dailyChart('daily',J('dl'),J('dv'));</script>{% endblock %}
