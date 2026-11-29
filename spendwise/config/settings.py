@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Security settings
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
-    "django-insecure-local-development-key-change-before-deployment"
+    "django-insecure-local-development-key"
 )
 
 DEBUG = os.environ.get("DEBUG", "1") == "1"
@@ -68,9 +68,7 @@ TEMPLATES = [
 # WSGI
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Database
-# SQLite is suitable for local development.
-# Configure PostgreSQL separately for persistent production storage.
+# Database (local development)
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -106,7 +104,7 @@ TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
 
-# Static files configuration
+# Static files
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -134,4 +132,3 @@ if "test" in sys.argv:
     PASSWORD_HASHERS = [
         "django.contrib.auth.hashers.MD5PasswordHasher"
     ]
-
